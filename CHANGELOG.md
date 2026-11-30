@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Generator script `scripts/build-fontawesome.mjs` creating lazy-loadable Font Awesome icon modules and per-set icon lists in `fontawesome/`.
+- `fontawesome/createIconResolver.js` resolving Font Awesome icons from static definitions or lazy loaders (map or function per icon set) with caching.
 
 ## [1.0.9] - 2026-10-14
 

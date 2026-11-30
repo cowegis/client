@@ -56,8 +56,8 @@
     "vitest": "^5.0.4"
   },
   "scripts": {
-    "lint": "eslint js/ scripts/",
-    "fix": "eslint js/ scripts/ --fix",
+    "lint": "eslint js/ fontawesome/ scripts/",
+    "fix": "eslint js/ fontawesome/ scripts/ --fix",
     "prepare": "node scripts/build-fontawesome.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

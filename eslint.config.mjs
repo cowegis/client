@@ -12,12 +12,12 @@ export default [
         ],
     },
     {
-        files: ['js/**/*.js'],
+        files: ['js/**/*.js', 'fontawesome/**/*.js'],
     },
     js.configs.recommended,
     importX.recommended,
     {
-        files: ['js/**/*.js'],
+        files: ['js/**/*.js', 'fontawesome/**/*.js'],
         languageOptions: {
             ecmaVersion: 2022,
             sourceType: 'module',
