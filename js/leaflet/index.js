@@ -5,7 +5,7 @@ import { ATTRIBUTION} from '../config';
 
 import defaultIcons from './defaultIcons';
 
-/* This code is needed to properly load the images in the Leaflet CSS */
+/* Prevent Leaflet from prefixing the detected image path to the embedded data URIs. */
 delete leaflet.Icon.Default.prototype._getIconUrl;
 
 leaflet.Icon.Default.mergeOptions(defaultIcons);
