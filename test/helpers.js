@@ -2,13 +2,13 @@ import { vi } from 'vitest';
 
 import leaflet from '../js/leaflet';
 
-export function createElement({ presets = {}, listeners = {}, mapOptions = {} } = {}) {
+export function createElement({ presets = {}, listeners = {}, mapOptions = {}, leaflet: leafletInstance = leaflet } = {}) {
     const container = document.createElement('div');
     document.body.append(container);
 
     const element = document.createElement('div');
     element.attachShadow({ mode: 'open' });
-    element.map = leaflet.map(container, { maxZoom: 18, ...mapOptions }).setView([0, 0], 2);
+    element.map = leafletInstance.map(container, { maxZoom: 18, ...mapOptions }).setView([0, 0], 2);
     element.layers = {};
     element.controls = {};
     element.panes = {};
