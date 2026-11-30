@@ -31,6 +31,8 @@ jobs:
 
       - run: npm run coverage
 
+      - run: npm run test:build
+
       - uses: actions/upload-artifact@v7
         if: matrix.node == 24
         with:

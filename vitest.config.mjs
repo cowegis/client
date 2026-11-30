@@ -1,9 +1,10 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
     test: {
         environment: 'happy-dom',
         setupFiles: ['./test/setup.js'],
+        exclude: [...configDefaults.exclude, 'test/build/**'],
         css: false,
         unstubGlobals: true,
         restoreMocks: true,
