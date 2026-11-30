@@ -17,6 +17,8 @@ export default defineConfig({
         environment: 'node',
         include: ['test/build/**/*.test.js'],
         testTimeout: 300000,
+        // The complete bundles are built in beforeAll hooks, which take longer than the default 10s on CI runners.
+        hookTimeout: 300000,
         // Loads the built bundles natively instead of transforming them, so their runtime chunk loading
         // (Rsbuild computes chunk URLs at runtime) behaves like in a real module loader.
         server: { deps: { external: [externalPattern] } },
