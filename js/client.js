@@ -3,6 +3,7 @@ import EditorElement from './element/EditorElement';
 import MapElement from './element/MapElement';
 import {mapFactory} from './factory';
 import iconTypes from './icon';
+import SvgIcon from './icon/SvgIcon';
 import layerTypes from './layer';
 
 import 'leaflet/dist/leaflet.css';
@@ -21,4 +22,4 @@ import '../css/fullscreen.css';
 customElements.define('cowegis-map', MapElement);
 customElements.define('cowegis-editor', EditorElement);
 
-export { layerTypes, iconTypes, controlTypes, mapFactory};
+export { layerTypes, iconTypes, controlTypes, mapFactory, SvgIcon };
