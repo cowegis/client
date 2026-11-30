@@ -42,6 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bundled plugin styles). Setting `L.Icon.Default.imagePath` or copying the marker PNGs has no effect anymore; to use
   other images, override them with `L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl })`.
 - `js/bundle` loads Font Awesome icons from the generated lists in `fontawesome/` without bundler-specific syntax.
+- `FontAwesomeIcon` receives its icon resolver in `initialize(options, resolveIcon)`. Subclasses of
+  `js/icon/FontAwesomeIcon` that override `initialize` without calling the parent implementation (e.g. only
+  `L.Util.setOptions(this, options)`) fail with `this._resolveIcon is not a function`; call
+  `FontAwesomeIcon.prototype.initialize.call(this, options)` instead.
+- Loaded Font Awesome icons are no longer added to the global library of `@fortawesome/fontawesome-svg-core`.
+- Using `js/bundle` together with the deprecated `js/icon/fontAwesomeIconFactory` puts both the generated icon lists
+  and the webpack context modules into the build, roughly doubling the number of icon chunks.
 - Published files are now whitelisted via `files` in `package.json`. The generated icon files are created by the
   `prepare` script; in a git checkout run `npm install` to generate them.
 
