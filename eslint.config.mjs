@@ -21,11 +21,7 @@ export default [
         languageOptions: {
             ecmaVersion: 2022,
             sourceType: 'module',
-            globals: {
-                ...globals.browser,
-                // Used for webpack asset modules in js/leaflet/index.js
-                require: 'readonly',
-            },
+            globals: globals.browser,
         },
         rules: {
             'quotes': [2, 'single', {avoidEscape: true}],
@@ -43,7 +39,6 @@ export default [
         settings: {
             'import-x/extensions': ['.js'],
             'import-x/resolver-next': [createNodeResolver()],
-            'import-x/ignore': ['\\.png$', '\\.jpg$'],
         },
     },
     {

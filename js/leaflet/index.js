@@ -3,14 +3,12 @@ import leaflet from 'leaflet';
 import '@raruto/leaflet-gesture-handling';
 import { ATTRIBUTION} from '../config';
 
+import defaultIcons from './defaultIcons';
+
 /* This code is needed to properly load the images in the Leaflet CSS */
 delete leaflet.Icon.Default.prototype._getIconUrl;
 
-leaflet.Icon.Default.mergeOptions({
-    iconRetinaUrl: require('leaflet/dist/images/marker-icon-2x.png'),
-    iconUrl: require('leaflet/dist/images/marker-icon.png'),
-    shadowUrl: require('leaflet/dist/images/marker-shadow.png'),
-});
+leaflet.Icon.Default.mergeOptions(defaultIcons);
 
 leaflet.Control.Attribution.addInitHook(function() {
     this.options.prefix = ATTRIBUTION + this.options.prefix;

@@ -61,6 +61,7 @@
   "scripts": {
     "lint": "eslint js/ fontawesome/ scripts/",
     "fix": "eslint js/ fontawesome/ scripts/ --fix",
+    "build:leaflet-icons": "node scripts/build-leaflet-icons.mjs",
     "prepare": "node scripts/build-fontawesome.mjs",
     "test": "vitest run",
     "test:build": "vitest run --config vitest.build.config.mjs",
