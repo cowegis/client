@@ -24,8 +24,9 @@ export default function createIconResolver({ icons = [], loaders = {} } = {}) {
         [iconName, ...aliases].forEach((name) => staticIcons.set(`${prefix}:${name}`, definition));
     });
 
-    const fail = (iconSet, iconName) => Promise.reject(
-        new Error(`Could not resolve Font Awesome icon "${iconName}" in icon set "${iconSet}"`),
+    const failure = (iconSet, iconName, cause) => new Error(
+        `Could not resolve Font Awesome icon "${iconName}" in icon set "${iconSet}"`,
+        { cause },
     );
 
     return (iconSet, iconName) => {
@@ -46,20 +47,26 @@ export default function createIconResolver({ icons = [], loaders = {} } = {}) {
 
         if (typeof loader === 'function') {
             load = () => loader(iconName);
-        } else if (loader && has(loader, iconName)) {
+        } else if (loader && has(loader, iconName) && typeof loader[iconName] === 'function') {
             load = loader[iconName];
         }
 
         if (!load) {
-            return fail(iconSet, iconName);
+            return Promise.reject(failure(iconSet, iconName));
         }
 
         const promise = Promise.resolve()
             .then(load)
-            .then((module) => module.default)
+            .then((module) => {
+                if (!module?.default?.icon) {
+                    throw new Error('Loader did not return an icon definition');
+                }
+
+                return module.default;
+            })
             .catch((error) => {
                 cache.delete(key);
-                throw error;
+                throw failure(iconSet, iconName, error);
             });
 
         cache.set(key, promise);

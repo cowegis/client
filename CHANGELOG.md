@@ -17,7 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `js/bundle` loads Font Awesome icons from the generated lists in `fontawesome/` and works with any bundler.
+- `js/bundle` loads Font Awesome icons from the generated lists in `fontawesome/` without bundler-specific syntax.
+- Published files are now whitelisted via `files` in `package.json`.
+- A git checkout generates the Font Awesome icon files on `npm install` (`prepare`).
 
 ### Deprecated
 

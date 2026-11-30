@@ -2,6 +2,8 @@ import BaseFontAwesomeIcon from '../../fontawesome/FontAwesomeIcon';
 import createIconResolver from '../../fontawesome/createIconResolver';
 import webpackLoaders from '../../fontawesome/webpack';
 
+const defaultResolver = createIconResolver({ loaders: webpackLoaders });
+
 /**
  * Font Awesome icon resolving icons through webpack context modules if no resolver is given.
  *
@@ -12,7 +14,7 @@ export default BaseFontAwesomeIcon.extend({
         BaseFontAwesomeIcon.prototype.initialize.call(
             this,
             options,
-            resolveIcon || createIconResolver({ loaders: webpackLoaders }),
+            resolveIcon || defaultResolver,
         );
     },
 });

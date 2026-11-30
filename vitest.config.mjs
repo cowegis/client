@@ -1,4 +1,4 @@
-import { configDefaults, defineConfig } from 'vitest/config';
+import { configDefaults, coverageConfigDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
     test: {
@@ -10,7 +10,14 @@ export default defineConfig({
         restoreMocks: true,
         coverage: {
             provider: 'v8',
-            include: ['js/**/*.js'],
+            include: ['js/**/*.js', 'fontawesome/**/*.js'],
+            exclude: [
+                ...coverageConfigDefaults.exclude,
+                'fontawesome/icons/**',
+                'fontawesome/solid.js',
+                'fontawesome/regular.js',
+                'fontawesome/brands.js',
+            ],
             reporter: ['text', 'html', 'lcov'],
         },
     },
