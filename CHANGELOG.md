@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `fontawesome/` module exporting `createIconResolver`, `FontAwesomeIcon` and `fontAwesomeIconType`, which renders Font Awesome icons from static definitions or lazy loaders without bundler specific code.
 - `SvgIcon` is exported publicly from the client entry point.
 
+### Deprecated
+
+- `js/icon/FontAwesomeIcon` and `js/icon/fontAwesomeIconFactory` are deprecated and keep working through webpack
+  context modules. Use `FontAwesomeIcon` and `fontAwesomeIconType` of `@cowegis/client/fontawesome` instead.
+
 ## [1.0.9] - 2026-10-14
 
 ### Fixed

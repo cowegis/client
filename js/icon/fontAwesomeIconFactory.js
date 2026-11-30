@@ -1,27 +1,9 @@
-import {Util} from 'leaflet';
+import fontAwesomeIconType from '../../fontawesome/fontAwesomeIconType';
+import webpackLoaders from '../../fontawesome/webpack';
 
-import FontAwesomeIcon from './FontAwesomeIcon';
-
-const attribution = '<a href="https://fontawesome.com/" target="_blank" rel="nofollow noopener" title="Font Awesome Free Icons by Fonticons Inc.">Font Awesome</a>';
-
-export default function(config, properties, element) {
-    const options = Util.extend({}, config.options);
-
-    if (properties['marker-color']) {
-        options.bgColor = properties['marker-color'];
-    }
-
-    if (properties['marker-symbol']) {
-        options.icon = properties['marker-symbol'];
-    }
-
-    if (properties['symbol-color']) {
-        options.color = properties['symbol-color'];
-    }
-
-    element.addEventListener('cowegis:ready', function() {
-        element.map.attributionControl.addAttribution(attribution);
-    });
-
-    return new FontAwesomeIcon(options);
-}
+/**
+ * Icon type factory for Font Awesome icons using webpack context modules.
+ *
+ * @deprecated Use `fontAwesomeIconType` of `@cowegis/client/fontawesome` instead.
+ */
+export default fontAwesomeIconType({ loaders: webpackLoaders });

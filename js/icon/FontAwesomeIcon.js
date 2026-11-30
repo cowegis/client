@@ -1,85 +1,18 @@
-import { icon, findIconDefinition, library } from '@fortawesome/fontawesome-svg-core';
+import BaseFontAwesomeIcon from '../../fontawesome/FontAwesomeIcon';
+import createIconResolver from '../../fontawesome/createIconResolver';
+import webpackLoaders from '../../fontawesome/webpack';
 
-import SvgIcon from './SvgIcon';
-
-const prefixes = {
-    solid: 'fas',
-    brands: 'fab',
-    regular: 'far',
-}
-
-function determineIconModuleName(str) {
-    str = str.replace(/([-][a-z])/g, (group) => group.toUpperCase().replace('-', ''));
-    str = str.charAt(0).toUpperCase() + str.slice(1)
-
-    return 'fa' + str;
-}
-
-export default SvgIcon.extend({
-    options: {
-        attribution: '<a href="https://fontawesome.com" title="Font Awesome Free by © Fonticons, Inc.">Font Awesome Free</a>',
-        iconSet: 'solid',
-        icon: 'circle'
+/**
+ * Font Awesome icon resolving icons through webpack context modules if no resolver is given.
+ *
+ * @deprecated Use `FontAwesomeIcon` of `@cowegis/client/fontawesome` instead.
+ */
+export default BaseFontAwesomeIcon.extend({
+    initialize: function (options, resolveIcon) {
+        BaseFontAwesomeIcon.prototype.initialize.call(
+            this,
+            options,
+            resolveIcon || createIconResolver({ loaders: webpackLoaders }),
+        );
     },
-
-    _createSymbol: function (container, options) {
-        const iconSet  = options.iconSet;
-        const iconName = determineIconModuleName(options.icon);
-
-        // The specifier matches the package exports ("./*": "./*.js"). webpackInclude limits webpack's context
-        // module to the icon files, otherwise type definitions and index files would be bundled as well.
-        import(
-            /* webpackInclude: /\/fa[A-Z][A-Za-z0-9]*\.js$/ */
-            `@fortawesome/free-${iconSet}-svg-icons/${iconName}`
-        ).then(function (module) {
-            library.add(module[iconName]);
-
-            const definition = findIconDefinition({ prefix: prefixes[iconSet], iconName: options.icon});
-            if (definition === undefined) {
-                return;
-            }
-
-            const result = icon(definition);
-            const node   = result.node[0];
-
-            node.classList.add('cowegis-marker-icon');
-            node.setAttribute('width', Math.floor(options.iconSize[0] / 2));
-            node.style.color = options.color;
-
-            container.appendChild(node);
-        }, function () {
-            console.error(`Could not resolve Font Awesome icon "${options.icon}" in icon set "${iconSet}"`);
-        });
-    }
 });
-
-/*
-// export default class FontAwesomeIcon extends BaseIcon {
-//     constructor(options) {
-//         super(options);
-//
-//         Util.setOptions(this, defaultOptions);
-//         Util.setOptions(this, options);
-//     }
-//     _createInner(container) {
-//         const iconSet  = this.options.iconSet;
-//
-//
-//             library.add(module[iconName]);
-//
-//             const definition = findIconDefinition({ prefix: prefixes[iconSet], iconName: this.options.icon});
-//             if (definition === undefined) {
-//                 return;
-//             }
-//
-//             const result = icon(definition);
-//             const node   = result.node[0];
-//
-//             node.classList.add('vector-marker-icon');
-//             this._addClasses(node.classList, this.options);
-//
-//             container.appendChild(node);
-//         }.bind(this));
-//     }
-// }
-// */

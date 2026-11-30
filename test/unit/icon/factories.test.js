@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import divIconFactory from '../../../js/icon/divIconFactory';
 import fontAwesomeIconFactory from '../../../js/icon/fontAwesomeIconFactory';
@@ -64,5 +64,15 @@ describe('fontAwesomeIconFactory', () => {
 
         // _attributions is Leaflet internal API.
         expect(Object.keys(element.map.attributionControl._attributions).join()).toContain('fontawesome.com');
+    });
+
+    it('legacy factory renders icons without configuration', async () => {
+        const icon = fontAwesomeIconFactory({ options: { icon: 'house' } }, {}, createElement());
+
+        const div = icon.createIcon();
+
+        await vi.waitFor(() => {
+            expect(div.querySelector('svg.cowegis-marker-icon').getAttribute('data-icon')).toBe('house');
+        });
     });
 });
