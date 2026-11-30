@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `fontawesome/createIconResolver.js` resolving Font Awesome icons from static definitions or lazy loaders (map or function per icon set) with caching.
 - `fontawesome/` module exporting `createIconResolver`, `FontAwesomeIcon` and `fontAwesomeIconType`, which renders Font Awesome icons from static definitions or lazy loaders without bundler specific code.
 - `SvgIcon` is exported publicly from the client entry point.
+- `js/core` entry point with all layer, control and icon types except Font Awesome, for use without the generated icon lists.
+
+### Changed
+
+- `js/bundle` loads Font Awesome icons from the generated lists in `fontawesome/` and works with any bundler.
 
 ### Deprecated
 

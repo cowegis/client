@@ -47,6 +47,30 @@ export default [
         },
     },
     {
+        files: ['fontawesome/**/*.js'],
+        ignores: ['fontawesome/webpack.js'],
+        rules: {
+            'no-restricted-imports': ['error', {
+                patterns: [{
+                    group: ['../js/**', '!../js/icon', '!../js/icon/SvgIcon'],
+                    message: 'fontawesome/ may only use the public API of the core (SvgIcon).',
+                }],
+            }],
+        },
+    },
+    {
+        files: ['js/**/*.js'],
+        ignores: ['js/bundle.js', 'js/icon/FontAwesomeIcon.js', 'js/icon/fontAwesomeIconFactory.js'],
+        rules: {
+            'no-restricted-imports': ['error', {
+                patterns: [{
+                    group: ['**/fontawesome', '**/fontawesome/**'],
+                    message: 'The core must not depend on fontawesome/.',
+                }],
+            }],
+        },
+    },
+    {
         files: ['scripts/**/*.mjs'],
         languageOptions: {
             ecmaVersion: 2022,
