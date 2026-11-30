@@ -4,6 +4,14 @@ import globals from 'globals';
 
 export default [
     {
+        ignores: [
+            'fontawesome/icons/',
+            'fontawesome/solid.js',
+            'fontawesome/regular.js',
+            'fontawesome/brands.js',
+        ],
+    },
+    {
         files: ['js/**/*.js'],
     },
     js.configs.recommended,
@@ -36,6 +44,14 @@ export default [
             'import-x/extensions': ['.js'],
             'import-x/resolver-next': [createNodeResolver()],
             'import-x/ignore': ['\\.png$', '\\.jpg$'],
+        },
+    },
+    {
+        files: ['scripts/**/*.mjs'],
+        languageOptions: {
+            ecmaVersion: 2022,
+            sourceType: 'module',
+            globals: globals.node,
         },
     },
 ];

@@ -1,5 +1,8 @@
 import { afterEach } from 'vitest';
 
 afterEach(() => {
-    document.body.innerHTML = '';
+    // Not available in tests running in the node environment
+    if (typeof document !== 'undefined') {
+        document.body.innerHTML = '';
+    }
 });
