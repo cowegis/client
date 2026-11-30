@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SvgIcon` is exported publicly from the client entry point.
 - `js/core` entry point with all layer, control and icon types except Font Awesome, for use without the generated icon lists.
 - Stylesheet entry `css/cowegis.css` bundling all package and project styles; `js/client.js` now imports only this file.
+- Build smoke tests building the complete bundle with webpack, Vite and Rsbuild and exercising every registered control, layer and icon type, the Leaflet plugins, the embedded marker images and the bundled styles at runtime.
 
 ### Changed
 

@@ -88,7 +88,8 @@ async function buildWithRsbuild({ entry, outDir, library }) {
                 cleanDistPath: false,
                 ...(library ? { module: true } : {}),
             },
-            ...(library ? { tools: { htmlPlugin: false } } : {}),
+            // Rsbuild targets applications; the library type makes the entry chunk keep its exports.
+            ...(library ? { tools: { htmlPlugin: false, rspack: { output: { library: { type: 'module' } } } } } : {}),
         },
     });
 
